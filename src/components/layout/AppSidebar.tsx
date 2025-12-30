@@ -1,5 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import {
   Sidebar,
   SidebarContent,
@@ -215,6 +216,7 @@ export function DashboardHeader({ title }: { title: string }) {
         </h1>
       </div>
       <div className="flex items-center gap-4">
+        <ThemeToggle />
         <span className="text-sm text-muted-foreground hidden sm:block">
           Welcome, {profile?.full_name?.split(" ")[0] || "User"}
         </span>
