@@ -18,6 +18,7 @@ import {
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
@@ -233,6 +234,7 @@ export default function AdminBookings() {
           <DialogContent>
             <DialogHeader>
               <DialogTitle>Booking Details</DialogTitle>
+              <DialogDescription>Review booking request information</DialogDescription>
             </DialogHeader>
             {selectedBooking && (
               <div className="space-y-4">

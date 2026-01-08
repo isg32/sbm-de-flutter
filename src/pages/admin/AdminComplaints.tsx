@@ -20,6 +20,7 @@ import {
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
@@ -256,6 +257,7 @@ export default function AdminComplaints() {
           <DialogContent className="max-w-lg">
             <DialogHeader>
               <DialogTitle>Complaint Details</DialogTitle>
+              <DialogDescription>Review and respond to the complaint</DialogDescription>
             </DialogHeader>
             {selectedComplaint && (
               <div className="space-y-4">

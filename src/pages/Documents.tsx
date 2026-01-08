@@ -13,6 +13,7 @@ import { toast } from "sonner";
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
@@ -112,6 +113,7 @@ export default function Documents() {
             <DialogContent>
               <DialogHeader>
                 <DialogTitle>Upload Document</DialogTitle>
+                <DialogDescription>Upload your identity or property documents securely</DialogDescription>
               </DialogHeader>
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="space-y-2">

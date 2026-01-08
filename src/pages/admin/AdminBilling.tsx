@@ -21,6 +21,7 @@ import {
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
@@ -283,6 +284,7 @@ export default function AdminBilling() {
           <DialogContent>
             <DialogHeader>
               <DialogTitle>Create Single Bill</DialogTitle>
+              <DialogDescription>Generate a bill for a single flat</DialogDescription>
             </DialogHeader>
             <form onSubmit={handleCreateBill} className="space-y-4">
               <div className="space-y-2">
@@ -353,6 +355,7 @@ export default function AdminBilling() {
           <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto">
             <DialogHeader>
               <DialogTitle>Bulk Generate Bills</DialogTitle>
+              <DialogDescription>Generate bills for multiple flats at once</DialogDescription>
             </DialogHeader>
             <form onSubmit={handleBulkCreate} className="space-y-4">
               <div className="grid grid-cols-2 gap-4">

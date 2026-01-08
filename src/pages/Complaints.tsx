@@ -14,6 +14,7 @@ import { toast } from "sonner";
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
@@ -135,6 +136,7 @@ export default function Complaints() {
             <DialogContent>
               <DialogHeader>
                 <DialogTitle>Raise a New Complaint</DialogTitle>
+                <DialogDescription>Submit your complaint and we'll address it promptly</DialogDescription>
               </DialogHeader>
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="space-y-2">
