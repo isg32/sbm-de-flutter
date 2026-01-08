@@ -19,6 +19,7 @@ import {
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
@@ -125,13 +126,18 @@ export default function AdminUsers() {
     
     setSaving(true);
     try {
-      // Update role
+      // Update role - delete existing and insert new
+      await supabase
+        .from("user_roles")
+        .delete()
+        .eq("user_id", editUser.id);
+
       const { error: roleError } = await supabase
         .from("user_roles")
-        .upsert({
+        .insert({
           user_id: editUser.id,
           role: selectedRole as "admin" | "user",
-        }, { onConflict: "user_id" });
+        });
 
       if (roleError) throw roleError;
 
@@ -259,6 +265,7 @@ export default function AdminUsers() {
           <DialogContent>
             <DialogHeader>
               <DialogTitle>Edit User: {editUser?.full_name}</DialogTitle>
+              <DialogDescription>Update user role and flat assignment</DialogDescription>
             </DialogHeader>
             <div className="space-y-4">
               <div className="space-y-2">

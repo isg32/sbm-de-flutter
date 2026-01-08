@@ -19,6 +19,7 @@ import {
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
@@ -293,6 +294,9 @@ export default function AdminFlats() {
           <DialogContent>
             <DialogHeader>
               <DialogTitle>{editFlat ? "Edit Flat" : "Add New Flat"}</DialogTitle>
+              <DialogDescription>
+                {editFlat ? "Update flat details below" : "Enter the details for the new flat"}
+              </DialogDescription>
             </DialogHeader>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-2 gap-4">

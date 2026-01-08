@@ -14,6 +14,7 @@ import { toast } from "sonner";
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
@@ -138,6 +139,7 @@ export default function Bookings() {
             <DialogContent>
               <DialogHeader>
                 <DialogTitle>Book an Amenity</DialogTitle>
+                <DialogDescription>Reserve a time slot for your preferred amenity</DialogDescription>
               </DialogHeader>
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="space-y-2">

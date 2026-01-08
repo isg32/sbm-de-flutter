@@ -20,6 +20,7 @@ import {
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
@@ -269,6 +270,7 @@ export default function AdminParking() {
           <DialogContent>
             <DialogHeader>
               <DialogTitle>Parking Request Details</DialogTitle>
+              <DialogDescription>Review and manage the parking request</DialogDescription>
             </DialogHeader>
             {selectedRequest && (
               <div className="space-y-4">

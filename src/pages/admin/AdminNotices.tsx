@@ -22,6 +22,7 @@ import {
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
@@ -248,6 +249,9 @@ export default function AdminNotices() {
           <DialogContent>
             <DialogHeader>
               <DialogTitle>{editNotice ? "Edit Notice" : "Publish New Notice"}</DialogTitle>
+              <DialogDescription>
+                {editNotice ? "Update the notice content below" : "Create a new notice for all residents"}
+              </DialogDescription>
             </DialogHeader>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-2">
