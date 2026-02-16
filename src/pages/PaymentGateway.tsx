@@ -23,6 +23,7 @@ export default function PaymentGateway() {
   const [loading, setLoading] = useState(true);
   const [processing, setProcessing] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [paymentRef, setPaymentRef] = useState<string>("");
   const [cardNumber, setCardNumber] = useState("");
   const [expiry, setExpiry] = useState("");
   const [cvv, setCvv] = useState("");
@@ -69,27 +70,44 @@ export default function PaymentGateway() {
     // Simulate processing delay
     await new Promise((r) => setTimeout(r, 2000));
 
-    const paymentRef = `PAY-${Date.now()}-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
+    const generatedPaymentRef = `PAY-${Date.now()}-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
     const payAmount = bill ? Number(bill.amount) : Number(amount);
 
     try {
+      // Ensure we have the bill data with flat_id
+      let billData = bill;
+      if (!billData || !billData.flat_id) {
+        const { data: billFetch, error: billFetchError } = await supabase
+          .from("bills")
+          .select("*, flats(id)")
+          .eq("id", billId)
+          .maybeSingle();
+        if (billFetchError) throw billFetchError;
+        if (!billFetch) throw new Error("Bill not found");
+        billData = billFetch;
+      }
+
       // 1. Update bill status
       const { error: billError } = await supabase
         .from("bills")
-        .update({ status: "paid", paid_at: new Date().toISOString(), payment_reference: paymentRef })
+        .update({ 
+          status: "paid", 
+          paid_at: new Date().toISOString(), 
+          payment_reference: generatedPaymentRef 
+        })
         .eq("id", billId);
       if (billError) throw billError;
 
       // 2. Insert ledger entry
       const { error: ledgerError } = await supabase.from("ledger").insert({
         bill_id: billId,
-        flat_id: bill?.flat_id,
+        flat_id: billData.flat_id,
         user_id: user.id,
         amount: payAmount,
         transaction_type: "credit",
-        description: description || `Payment for ${bill?.billing_month}`,
+        description: description || `Payment for ${billData?.billing_month || "Maintenance Bill"}`,
         payment_method: "mock_gateway",
-        payment_reference: paymentRef,
+        payment_reference: generatedPaymentRef,
         status: "completed",
       });
       if (ledgerError) throw ledgerError;
@@ -97,17 +115,22 @@ export default function PaymentGateway() {
       // 3. Update society account balance
       const { data: account } = await supabase.from("society_account").select("*").limit(1).maybeSingle();
       if (account) {
-        await supabase
+        const { error: accountError } = await supabase
           .from("society_account")
-          .update({ balance: Number(account.balance) + payAmount, updated_at: new Date().toISOString() })
+          .update({ 
+            balance: Number(account.balance) + payAmount, 
+            updated_at: new Date().toISOString() 
+          })
           .eq("id", account.id);
+        if (accountError) throw accountError;
       }
 
+      setPaymentRef(generatedPaymentRef);
       setSuccess(true);
       toast.success("Payment successful!");
-    } catch (error) {
+    } catch (error: any) {
       console.error("Payment error:", error);
-      toast.error("Payment failed. Please try again.");
+      toast.error(error?.message || "Payment failed. Please try again.");
     } finally {
       setProcessing(false);
     }
@@ -133,10 +156,40 @@ export default function PaymentGateway() {
             <p className="text-muted-foreground">
               ₹{Number(bill?.amount || amount).toLocaleString()} has been credited to the society account.
             </p>
-            <Badge variant="outline" className="text-xs">Ref: PAY-{Date.now().toString().slice(-8)}</Badge>
-            <Button className="w-full mt-4" onClick={() => navigate("/bills")}>
-              Back to Bills
-            </Button>
+            <Badge variant="outline" className="text-xs">Ref: {paymentRef}</Badge>
+            <div className="flex gap-2 mt-4">
+              <Button variant="outline" className="flex-1" onClick={() => navigate("/bills?paymentSuccess=true")}>
+                Back to Bills
+              </Button>
+              <Button className="flex-1" onClick={() => {
+                // Generate receipt
+                const receiptWindow = window.open("", "_blank");
+                if (receiptWindow) {
+                  receiptWindow.document.write(`
+                    <html>
+                      <head><title>Payment Receipt</title></head>
+                      <body style="font-family: Arial, sans-serif; padding: 40px; max-width: 600px; margin: 0 auto;">
+                        <h1 style="color: #1e40af;">SBM-Phi Society</h1>
+                        <h2>Payment Receipt</h2>
+                        <hr>
+                        <p><strong>Payment Reference:</strong> ${paymentRef}</p>
+                        <p><strong>Date:</strong> ${new Date().toLocaleString()}</p>
+                        <p><strong>Amount:</strong> ₹${Number(bill?.amount || amount).toLocaleString()}</p>
+                        <p><strong>Description:</strong> ${description || bill?.description || "Maintenance Bill"}</p>
+                        ${bill ? `<p><strong>Billing Month:</strong> ${bill.billing_month}</p>` : ""}
+                        <p><strong>Status:</strong> <span style="color: green;">Paid</span></p>
+                        <hr>
+                        <p style="color: #666; font-size: 12px;">This is a computer-generated receipt.</p>
+                      </body>
+                    </html>
+                  `);
+                  receiptWindow.document.close();
+                  setTimeout(() => receiptWindow.print(), 250);
+                }
+              }}>
+                Download Receipt
+              </Button>
+            </div>
           </CardContent>
         </Card>
       </div>

@@ -10,7 +10,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import {
   Wallet, TrendingUp, TrendingDown, ArrowUpRight, ArrowDownRight,
-  Plus, IndianRupee, RefreshCcw, Download,
+  Plus, IndianRupee, RefreshCcw, Download, FileDown,
 } from "lucide-react";
 import { format } from "date-fns";
 import { toast } from "sonner";
@@ -52,6 +52,10 @@ export default function AdminFinance() {
     amount: "",
     description: "",
   });
+  const [exportMonth, setExportMonth] = useState<string>(
+    format(new Date(), "yyyy-MM")
+  );
+  const [exporting, setExporting] = useState(false);
 
   useEffect(() => {
     fetchData();
@@ -149,6 +153,70 @@ export default function AdminFinance() {
     (e) => new Date(e.created_at) > new Date(Date.now() - 30 * 24 * 60 * 60 * 1000)
   ).length;
 
+  function exportToCSV() {
+    setExporting(true);
+    try {
+      const [year, month] = exportMonth.split("-").map(Number);
+      const monthStart = new Date(year, month - 1, 1);
+      const monthEnd = new Date(year, month, 0, 23, 59, 59);
+
+      const filteredLedger = ledger.filter((entry) => {
+        const entryDate = new Date(entry.created_at);
+        return entryDate >= monthStart && entryDate <= monthEnd;
+      });
+
+      // Create CSV content
+      const headers = ["Date", "Type", "Resident", "Flat", "Description", "Reference", "Amount", "Status"];
+      const rows = filteredLedger.map((entry) => [
+        format(new Date(entry.created_at), "yyyy-MM-dd HH:mm:ss"),
+        entry.transaction_type,
+        entry.resident_name || "N/A",
+        entry.flat_label || "N/A",
+        (entry.description || "").replace(/,/g, ";"), // Replace commas to avoid CSV issues
+        entry.payment_reference || "N/A",
+        entry.amount.toString(),
+        entry.status,
+      ]);
+
+      const csvContent = [
+        headers.join(","),
+        ...rows.map((row) => row.map((cell) => `"${cell}"`).join(",")),
+      ].join("\n");
+
+      // Create blob and download
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const link = document.createElement("a");
+      const url = URL.createObjectURL(blob);
+      link.setAttribute("href", url);
+      const monthName = format(monthStart, "MMMM_yyyy");
+      link.setAttribute("download", `payment_history_${monthName}.csv`);
+      link.style.visibility = "hidden";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      toast.success(`Exported ${filteredLedger.length} transactions for ${format(monthStart, "MMMM yyyy")}`);
+    } catch (error) {
+      console.error("Export error:", error);
+      toast.error("Failed to export CSV");
+    } finally {
+      setExporting(false);
+    }
+  }
+
+  // Generate month options for the last 12 months
+  function getMonthOptions() {
+    const options = [];
+    const now = new Date();
+    for (let i = 0; i < 12; i++) {
+      const date = new Date(now.getFullYear(), now.getMonth() - i, 1);
+      const value = format(date, "yyyy-MM");
+      const label = format(date, "MMMM yyyy");
+      options.push({ value, label });
+    }
+    return options;
+  }
+
   return (
     <DashboardLayout title="Finance & Ledger">
       <div className="space-y-6 animate-fade-in">
@@ -216,13 +284,35 @@ export default function AdminFinance() {
         </div>
 
         {/* Actions */}
-        <div className="flex gap-2">
+        <div className="flex gap-2 flex-wrap">
           <Button onClick={() => setAdjustDialog(true)}>
             <Plus className="h-4 w-4 mr-2" /> Manual Adjustment
           </Button>
           <Button variant="outline" onClick={fetchData}>
             <RefreshCcw className="h-4 w-4 mr-2" /> Refresh
           </Button>
+          <div className="flex gap-2 items-center">
+            <Select value={exportMonth} onValueChange={setExportMonth}>
+              <SelectTrigger className="w-[180px]">
+                <SelectValue placeholder="Select Month" />
+              </SelectTrigger>
+              <SelectContent>
+                {getMonthOptions().map((option) => (
+                  <SelectItem key={option.value} value={option.value}>
+                    {option.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <Button
+              variant="outline"
+              onClick={exportToCSV}
+              disabled={exporting}
+            >
+              <FileDown className="h-4 w-4 mr-2" />
+              {exporting ? "Exporting..." : "Export CSV"}
+            </Button>
+          </div>
         </div>
 
         {/* Ledger Table */}
