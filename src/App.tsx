@@ -26,6 +26,8 @@ import AdminNotices from "./pages/admin/AdminNotices";
 import AdminComplaints from "./pages/admin/AdminComplaints";
 import AdminBookings from "./pages/admin/AdminBookings";
 import AdminParking from "./pages/admin/AdminParking";
+import AdminFinance from "./pages/admin/AdminFinance";
+import PaymentGateway from "./pages/PaymentGateway";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -59,6 +61,8 @@ const App = () => (
               <Route path="/admin/complaints" element={<ProtectedRoute requireAdmin><AdminComplaints /></ProtectedRoute>} />
               <Route path="/admin/bookings" element={<ProtectedRoute requireAdmin><AdminBookings /></ProtectedRoute>} />
               <Route path="/admin/parking" element={<ProtectedRoute requireAdmin><AdminParking /></ProtectedRoute>} />
+              <Route path="/admin/finance" element={<ProtectedRoute requireAdmin><AdminFinance /></ProtectedRoute>} />
+              <Route path="/pay" element={<ProtectedRoute><PaymentGateway /></ProtectedRoute>} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </AuthProvider>

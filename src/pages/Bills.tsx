@@ -70,32 +70,9 @@ export default function Bills() {
     }
   }
 
-  async function handlePayBill(bill: Bill) {
-    setSelectedBill(bill);
-    setPaying(bill.id);
-    
-    try {
-      const { data, error } = await supabase.functions.invoke("create-checkout", {
-        body: {
-          billId: bill.id,
-          amount: bill.amount,
-          description: `${bill.billing_month} - ${bill.description || "Maintenance Bill"}`,
-        },
-      });
-
-      if (error) throw error;
-      
-      if (data?.url) {
-        window.location.href = data.url;
-      } else {
-        toast.error("Failed to create payment session");
-      }
-    } catch (error) {
-      console.error("Error creating checkout:", error);
-      toast.error("Payment service unavailable. Please try again later.");
-    } finally {
-      setPaying(null);
-    }
+  function handlePayBill(bill: Bill) {
+    const desc = `${bill.billing_month} - ${bill.description || "Maintenance Bill"}`;
+    window.location.href = `/pay?billId=${bill.id}&amount=${bill.amount}&description=${encodeURIComponent(desc)}`;
   }
 
   const totalDue = bills

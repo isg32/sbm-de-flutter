@@ -31,6 +31,7 @@ import {
   Shield,
   UserCog,
   Megaphone,
+  Wallet,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -57,6 +58,7 @@ const adminMenuItems = [
   { title: "Manage Complaints", url: "/admin/complaints", icon: MessageSquareWarning },
   { title: "Approve Bookings", url: "/admin/bookings", icon: Calendar },
   { title: "Parking Approvals", url: "/admin/parking", icon: Car },
+  { title: "Finance & Ledger", url: "/admin/finance", icon: Wallet },
 ];
 
 export function AppSidebar() {
