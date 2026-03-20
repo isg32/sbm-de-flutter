@@ -302,7 +302,7 @@ export default function Index() {
               {/* Number */}
               <div
                 className="absolute top-6 right-8 font-black text-5xl leading-none select-none"
-                style={{ color: "hsl(38,92%,50%,0.08)", fontFamily: "'Space Grotesk', sans-serif" }}
+                style={{ color: "rgba(255,255,255,0.12)", fontFamily: "'Space Grotesk', sans-serif" }}
               >
                 {String(i + 1).padStart(2, "0")}
               </div>
