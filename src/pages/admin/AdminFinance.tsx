@@ -340,13 +340,15 @@ export default function AdminFinance() {
                     <TableHead>Description</TableHead>
                     <TableHead>Reference</TableHead>
                     <TableHead className="text-right">Amount</TableHead>
+                    <TableHead className="text-right">Receipt</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {ledger.map((entry) => (
                     <TableRow key={entry.id}>
-                      <TableCell className="text-sm">
-                        {format(new Date(entry.created_at), "MMM d, yyyy HH:mm")}
+                      <TableCell className="text-sm whitespace-nowrap">
+                        <div>{format(new Date(entry.created_at), "MMM d, yyyy")}</div>
+                        <div className="text-xs text-muted-foreground">{format(new Date(entry.created_at), "HH:mm")}</div>
                       </TableCell>
                       <TableCell>
                         <div className="flex items-center gap-1">
@@ -362,17 +364,42 @@ export default function AdminFinance() {
                       </TableCell>
                       <TableCell>{entry.resident_name}</TableCell>
                       <TableCell>{entry.flat_label}</TableCell>
-                      <TableCell className="max-w-[200px] truncate">{entry.description}</TableCell>
+                      <TableCell className="max-w-[180px] truncate">{entry.description}</TableCell>
                       <TableCell className="text-xs font-mono text-muted-foreground">
-                        {entry.payment_reference || "-"}
+                        {entry.payment_reference || "—"}
                       </TableCell>
                       <TableCell
-                        className={`text-right font-bold ${
+                        className={`text-right font-bold tabular-nums ${
                           entry.transaction_type === "credit" ? "text-success" : "text-destructive"
                         }`}
                       >
-                        {entry.transaction_type === "credit" ? "+" : "-"}₹
+                        {entry.transaction_type === "credit" ? "+" : "−"}₹
                         {Number(entry.amount).toLocaleString()}
+                      </TableCell>
+                      <TableCell className="text-right">
+                        {entry.payment_reference && entry.status === "completed" ? (
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            className="h-8 w-8 p-0"
+                            title="Download PDF Receipt"
+                            onClick={() =>
+                              generateReceiptPDF({
+                                paymentReference: entry.payment_reference!,
+                                paidAt: entry.created_at,
+                                amount: entry.amount,
+                                description: entry.description || "Payment",
+                                billingMonth: format(new Date(entry.created_at), "MMMM yyyy"),
+                                residentName: entry.resident_name,
+                                flatLabel: entry.flat_label,
+                              })
+                            }
+                          >
+                            <FileText className="h-3.5 w-3.5" />
+                          </Button>
+                        ) : (
+                          <span className="text-muted-foreground/40 text-xs">—</span>
+                        )}
                       </TableCell>
                     </TableRow>
                   ))}
