@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { generateReceiptPDF } from "@/lib/generateReceipt";
+import { MonthlySpendingChart } from "@/components/MonthlySpendingChart";
 
 interface Bill {
   id: string;
