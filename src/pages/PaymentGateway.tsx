@@ -162,30 +162,18 @@ export default function PaymentGateway() {
               <Button variant="outline" className="flex-1" onClick={() => navigate("/bills?paymentSuccess=true")}>
                 Back to Bills
               </Button>
-              <Button className="flex-1" onClick={() => {
-                // Generate receipt
-                const receiptWindow = window.open("", "_blank");
-                if (receiptWindow) {
-                  receiptWindow.document.write(`
-                    <html>
-                      <head><title>Payment Receipt</title></head>
-                      <body style="font-family: Arial, sans-serif; padding: 40px; max-width: 600px; margin: 0 auto;">
-                        <h1 style="color: #1e40af;">SBM-Phi Society</h1>
-                        <h2>Payment Receipt</h2>
-                        <hr>
-                        <p><strong>Payment Reference:</strong> ${paymentRef}</p>
-                        <p><strong>Date:</strong> ${new Date().toLocaleString()}</p>
-                        <p><strong>Amount:</strong> ₹${Number(bill?.amount || amount).toLocaleString()}</p>
-                        <p><strong>Description:</strong> ${description || bill?.description || "Maintenance Bill"}</p>
-                        ${bill ? `<p><strong>Billing Month:</strong> ${bill.billing_month}</p>` : ""}
-                        <p><strong>Status:</strong> <span style="color: green;">Paid</span></p>
-                        <hr>
-                        <p style="color: #666; font-size: 12px;">This is a computer-generated receipt.</p>
-                      </body>
-                    </html>
-                  `);
-                  receiptWindow.document.close();
-                  setTimeout(() => receiptWindow.print(), 250);
+              <Button className="flex-1" onClick={async () => {
+                try {
+                  await generateReceiptPDF({
+                    paymentReference: paymentRef,
+                    paidAt: new Date().toISOString(),
+                    amount: Number(bill?.amount || amount),
+                    description: description || bill?.description || "Maintenance Bill",
+                    billingMonth: bill?.billing_month || "N/A",
+                    flatLabel: bill ? `${bill.flats?.wings?.name}-${bill.flats?.flat_number}` : undefined,
+                  });
+                } catch {
+                  toast.error("Failed to generate receipt");
                 }
               }}>
                 Download Receipt
