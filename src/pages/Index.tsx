@@ -87,17 +87,21 @@ export default function Index() {
 
       {/* ── HERO ── */}
       <section ref={heroRef} className="relative min-h-screen flex items-end overflow-hidden">
-        {/* Background image with parallax */}
+        {/* Background video with parallax */}
         <div
           className="absolute inset-0"
           style={{ transform: `translateY(${scrollY * 0.3}px)` }}
         >
-          <img
-            src={heroBg}
-            alt="Society building"
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
             className="w-full h-full object-cover"
             style={{ filter: "brightness(0.45)" }}
-          />
+          >
+            <source src="/sbm-phi-intro.mp4" type="video/mp4" />
+          </video>
         </div>
 
         {/* Gradient overlays */}
