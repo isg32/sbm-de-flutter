@@ -96,11 +96,11 @@ export default function Bills() {
     window.location.href = `/pay?billId=${bill.id}&amount=${bill.amount}&description=${encodeURIComponent(desc)}`;
   }
 
-  function downloadBillReceipt(bill: Bill) {
+  async function downloadBillReceipt(bill: Bill) {
     if (!bill.payment_reference || bill.status !== "paid") return;
     setDownloadingId(bill.id);
     try {
-      generateReceiptPDF({
+      await generateReceiptPDF({
         paymentReference: bill.payment_reference,
         paidAt: bill.paid_at || new Date().toISOString(),
         amount: bill.amount,
