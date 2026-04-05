@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Building2, ArrowRight, Shield, Receipt, Calendar, MessageSquareWarning, Users, ChevronDown } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import heroBg from "@/assets/hero-building.jpg";
+
 
 const stats = [
   { label: "Society", value: "SBM-Phi" },
