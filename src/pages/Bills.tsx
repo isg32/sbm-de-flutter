@@ -275,6 +275,9 @@ export default function Bills() {
 
             {/* ── TRANSACTION HISTORY TAB ── */}
             <TabsContent value="transactions" className="space-y-6">
+              {/* Monthly Spending Chart */}
+              <MonthlySpendingChart transactions={transactions} />
+
               {/* Summary stats */}
               <div className="grid gap-4 md:grid-cols-3">
                 <Card variant="metric">
