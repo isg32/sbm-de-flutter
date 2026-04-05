@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import { CreditCard, Shield, CheckCircle, X, Loader2 } from "lucide-react";
+import { generateReceiptPDF } from "@/lib/generateReceipt";
 import { toast } from "sonner";
 import { Separator } from "@/components/ui/separator";
 
