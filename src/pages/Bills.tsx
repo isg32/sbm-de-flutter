@@ -115,13 +115,12 @@ export default function Bills() {
     }
   }
 
-  function downloadTransactionReceipt(tx: Transaction) {
+  async function downloadTransactionReceipt(tx: Transaction) {
     if (!tx.payment_reference) return;
-    // Find matching bill for billing month info
     const matchingBill = bills.find((b) => b.id === tx.bill_id);
     setDownloadingId(tx.id);
     try {
-      generateReceiptPDF({
+      await generateReceiptPDF({
         paymentReference: tx.payment_reference,
         paidAt: tx.created_at,
         amount: tx.amount,
