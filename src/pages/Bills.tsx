@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { generateReceiptPDF } from "@/lib/generateReceipt";
+import { MonthlySpendingChart } from "@/components/MonthlySpendingChart";
 
 interface Bill {
   id: string;
@@ -95,11 +96,11 @@ export default function Bills() {
     window.location.href = `/pay?billId=${bill.id}&amount=${bill.amount}&description=${encodeURIComponent(desc)}`;
   }
 
-  function downloadBillReceipt(bill: Bill) {
+  async function downloadBillReceipt(bill: Bill) {
     if (!bill.payment_reference || bill.status !== "paid") return;
     setDownloadingId(bill.id);
     try {
-      generateReceiptPDF({
+      await generateReceiptPDF({
         paymentReference: bill.payment_reference,
         paidAt: bill.paid_at || new Date().toISOString(),
         amount: bill.amount,
@@ -114,13 +115,12 @@ export default function Bills() {
     }
   }
 
-  function downloadTransactionReceipt(tx: Transaction) {
+  async function downloadTransactionReceipt(tx: Transaction) {
     if (!tx.payment_reference) return;
-    // Find matching bill for billing month info
     const matchingBill = bills.find((b) => b.id === tx.bill_id);
     setDownloadingId(tx.id);
     try {
-      generateReceiptPDF({
+      await generateReceiptPDF({
         paymentReference: tx.payment_reference,
         paidAt: tx.created_at,
         amount: tx.amount,
@@ -275,6 +275,9 @@ export default function Bills() {
 
             {/* ── TRANSACTION HISTORY TAB ── */}
             <TabsContent value="transactions" className="space-y-6">
+              {/* Monthly Spending Chart */}
+              <MonthlySpendingChart transactions={transactions} />
+
               {/* Summary stats */}
               <div className="grid gap-4 md:grid-cols-3">
                 <Card variant="metric">
