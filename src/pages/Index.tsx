@@ -108,71 +108,29 @@ export default function Index() {
           style={{ animation: "scanLine 6s ease-in-out infinite", top: "40%" }}
         />
 
-        <div className="relative z-10 w-full max-w-[1400px] mx-auto px-8 pb-20 pt-32">
-          <div className="flex-1 max-w-[700px]">
-            <div
-              className="flex items-center gap-3 mb-6"
-              style={{
-                opacity: loaded ? 1 : 0,
-                transform: loaded ? "translateY(0)" : "translateY(16px)",
-                transition: "opacity 0.7s ease 0.1s, transform 0.7s ease 0.1s",
-              }}
+        <div className="relative z-10 w-full max-w-[1400px] mx-auto px-8 pb-20 pt-32 flex items-end justify-end">
+          <div
+            className="flex gap-4"
+            style={{
+              opacity: loaded ? 1 : 0,
+              transform: loaded ? "translateY(0)" : "translateY(16px)",
+              transition: "opacity 0.7s ease 0.7s, transform 0.7s ease 0.7s",
+            }}
+          >
+            <Button
+              asChild
+              className="rounded-full px-8 py-6 font-semibold text-sm text-black border-0"
+              style={{ background: "linear-gradient(135deg, hsl(38,92%,50%) 0%, hsl(28,92%,45%) 100%)" }}
             >
-              <div className="w-6 h-px bg-[hsl(38,92%,50%)]" />
-              <span className="text-[hsl(38,92%,50%)] text-xs tracking-[0.3em] uppercase font-medium">2025 · Smart Society Management</span>
-            </div>
-
-            <h1
-              className="font-black leading-none tracking-tight mb-4"
-              style={{
-                fontFamily: "'Space Grotesk', sans-serif",
-                fontSize: "clamp(3.5rem, 10vw, 7rem)",
-                lineHeight: 0.9,
-                opacity: loaded ? 1 : 0,
-                transform: loaded ? "translateY(0)" : "translateY(40px)",
-                transition: "opacity 0.8s ease 0.2s, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.2s",
-              }}
+              <Link to="/auth">Resident Portal <ArrowRight className="w-4 h-4 ml-2" /></Link>
+            </Button>
+            <Button
+              asChild
+              variant="outline"
+              className="rounded-full px-8 py-6 font-semibold text-sm text-white border-white/30 bg-white/5 hover:bg-white/10"
             >
-              <span className="text-white block">SMART SOCIETY</span>
-              <span className="font-semibold italic block" style={{ color: "hsl(38,92%,50%)", fontSize: "clamp(2rem, 6vw, 4.5rem)", lineHeight: 1.2 }}>
-                management
-              </span>
-            </h1>
-
-            <div
-              style={{
-                opacity: loaded ? 1 : 0,
-                transform: loaded ? "translateY(0)" : "translateY(16px)",
-                transition: "opacity 0.7s ease 0.5s, transform 0.7s ease 0.5s",
-              }}
-            >
-              <p className="text-white/70 text-lg font-medium mt-5 mb-2">Where Living Meets Intelligence</p>
-              <p className="text-white/40 text-sm tracking-[0.2em] uppercase">Efficiency · Security · Community</p>
-            </div>
-
-            <div
-              className="flex gap-4 mt-8"
-              style={{
-                opacity: loaded ? 1 : 0,
-                transform: loaded ? "translateY(0)" : "translateY(16px)",
-                transition: "opacity 0.7s ease 0.7s, transform 0.7s ease 0.7s",
-              }}
-            >
-              <Button
-                asChild
-                className="rounded-full px-8 py-6 font-semibold text-sm text-black border-0"
-                style={{ background: "linear-gradient(135deg, hsl(38,92%,50%) 0%, hsl(28,92%,45%) 100%)" }}
-              >
-                <Link to="/auth">Resident Portal <ArrowRight className="w-4 h-4 ml-2" /></Link>
-              </Button>
-              <Button
-                asChild
-                variant="outline"
-                className="rounded-full px-8 py-6 font-semibold text-sm text-white border-white/30 bg-white/5 hover:bg-white/10"
-              >
-                <Link to="/auth">Admin Access</Link>
-              </Button>
-            </div>
+              <Link to="/auth">Admin Access</Link>
+            </Button>
           </div>
         </div>
 
