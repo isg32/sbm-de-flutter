@@ -95,13 +95,13 @@ export default function Index() {
       {/* ── HERO ── */}
       <section id="hero" ref={heroRef} className="relative min-h-screen flex items-end overflow-hidden">
         <div className="absolute inset-0" style={{ transform: `translateY(${scrollY * 0.3}px)` }}>
-          <video autoPlay muted loop playsInline className="w-full h-full object-cover" style={{ filter: "brightness(0.45)" }}>
+          <video autoPlay muted loop playsInline className="w-full h-full object-cover" style={{ filter: "brightness(0.75)" }}>
             <source src="/sbm-phi-intro.mp4" type="video/mp4" />
           </video>
         </div>
 
-        <div className="absolute inset-0 bg-gradient-to-r from-[hsl(222,47%,6%)]/70 via-transparent to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[hsl(222,47%,6%)] via-[hsl(222,47%,6%)]/20 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[hsl(222,47%,6%)]/40 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[hsl(222,47%,6%)] via-transparent to-transparent" />
 
         <div
           className="absolute left-0 right-0 h-px bg-gradient-to-r from-transparent via-[hsl(38,92%,50%)]/40 to-transparent"
