@@ -1,8 +1,10 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Building2, ArrowRight, Shield, Receipt, Calendar, MessageSquareWarning, Users, ChevronDown, Star, Phone, Mail, MapPin } from "lucide-react";
+import { Building2, ArrowRight, Shield, Receipt, Calendar, MessageSquareWarning, Users, ChevronDown, Star, Phone, Mail, MapPin, Home, Loader2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useCountUp } from "@/hooks/useCountUp";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
 
 const features = [
   { icon: Receipt, title: "Bill Management", desc: "Pay maintenance bills seamlessly with full transaction history" },
@@ -390,44 +392,7 @@ export default function Index() {
               </div>
             </div>
 
-            <div className="section-reveal">
-              <div className="rounded-2xl border border-white/10 bg-[hsl(222,47%,8%)] p-8">
-                <h3 className="text-white font-semibold text-lg mb-6" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
-                  Send us a message
-                </h3>
-                <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
-                  <div className="grid grid-cols-2 gap-4">
-                    <input
-                      type="text"
-                      placeholder="Your Name"
-                      className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[hsl(38,92%,50%)]/50"
-                    />
-                    <input
-                      type="email"
-                      placeholder="Email Address"
-                      className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[hsl(38,92%,50%)]/50"
-                    />
-                  </div>
-                  <input
-                    type="text"
-                    placeholder="Subject"
-                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[hsl(38,92%,50%)]/50"
-                  />
-                  <textarea
-                    rows={4}
-                    placeholder="Your Message"
-                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[hsl(38,92%,50%)]/50 resize-none"
-                  />
-                  <Button
-                    type="submit"
-                    className="w-full rounded-full py-6 font-semibold text-sm text-black border-0"
-                    style={{ background: "linear-gradient(135deg, hsl(38,92%,50%) 0%, hsl(28,92%,45%) 100%)" }}
-                  >
-                    Send Message <ArrowRight className="w-4 h-4 ml-2" />
-                  </Button>
-                </form>
-              </div>
-            </div>
+            <ContactForm />
           </div>
         </div>
       </section>
@@ -461,7 +426,7 @@ export default function Index() {
       </section>
 
       {/* ── FOOTER ── */}
-      <footer className="relative z-10 border-t border-white/10 py-8 max-w-[1400px] mx-auto px-8 flex items-center justify-between">
+      <footer className="relative z-10 border-t border-white/10 py-8 max-w-[1400px] mx-auto px-8 flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <div
             className="w-6 h-6 rounded flex items-center justify-center"
@@ -472,11 +437,15 @@ export default function Index() {
           <span className="text-white/40 text-sm">© 2025 SBM-Phi. All rights reserved.</span>
         </div>
         <div className="flex items-center gap-6">
-          {["Privacy", "Terms", "Contact"].map((item) => (
-            <a key={item} href="#" className="text-white/30 text-xs hover:text-white/60 tracking-wide" style={{ transition: "color 0.2s ease" }}>
-              {item}
-            </a>
-          ))}
+          <Link to="/privacy" className="text-white/30 text-xs hover:text-white/60 tracking-wide" style={{ transition: "color 0.2s ease" }}>
+            Privacy
+          </Link>
+          <Link to="/terms" className="text-white/30 text-xs hover:text-white/60 tracking-wide" style={{ transition: "color 0.2s ease" }}>
+            Terms
+          </Link>
+          <button onClick={() => scrollTo("contact")} className="text-white/30 text-xs hover:text-white/60 tracking-wide bg-transparent border-0 cursor-pointer" style={{ transition: "color 0.2s ease" }}>
+            Contact
+          </button>
         </div>
       </footer>
 
@@ -556,7 +525,60 @@ function CounterCard({ end, suffix, label, desc, delay }: { end: number; suffix:
   );
 }
 
-/* ── SCROLL REVEAL OBSERVER ── */
+/* ── CONTACT FORM ── */
+function ContactForm() {
+  const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
+  const [sending, setSending] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!form.name.trim() || !form.email.trim() || !form.subject.trim() || !form.message.trim()) {
+      toast.error("Please fill in all fields");
+      return;
+    }
+    setSending(true);
+    try {
+      const { error } = await supabase.from("contact_messages").insert({
+        name: form.name.trim(),
+        email: form.email.trim(),
+        subject: form.subject.trim(),
+        message: form.message.trim(),
+      });
+      if (error) throw error;
+      toast.success("Message sent! We'll get back to you soon.");
+      setForm({ name: "", email: "", subject: "", message: "" });
+    } catch {
+      toast.error("Failed to send message. Please try again.");
+    } finally {
+      setSending(false);
+    }
+  };
+
+  const inputClass = "w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[hsl(38,92%,50%)]/50";
+
+  return (
+    <div className="section-reveal">
+      <div className="rounded-2xl border border-white/10 bg-[hsl(222,47%,8%)] p-8">
+        <h3 className="text-white font-semibold text-lg mb-6" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
+          Send us a message
+        </h3>
+        <form className="space-y-4" onSubmit={handleSubmit}>
+          <div className="grid grid-cols-2 gap-4">
+            <input type="text" placeholder="Your Name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className={inputClass} required maxLength={100} />
+            <input type="email" placeholder="Email Address" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className={inputClass} required maxLength={255} />
+          </div>
+          <input type="text" placeholder="Subject" value={form.subject} onChange={(e) => setForm({ ...form, subject: e.target.value })} className={inputClass} required maxLength={200} />
+          <textarea rows={4} placeholder="Your Message" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className={`${inputClass} resize-none`} required maxLength={1000} />
+          <Button type="submit" disabled={sending} className="w-full rounded-full py-6 font-semibold text-sm text-black border-0" style={{ background: "linear-gradient(135deg, hsl(38,92%,50%) 0%, hsl(28,92%,45%) 100%)" }}>
+            {sending ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> Sending...</> : <>Send Message <ArrowRight className="w-4 h-4 ml-2" /></>}
+          </Button>
+        </form>
+      </div>
+    </div>
+  );
+}
+
+
 function ScrollReveal() {
   useEffect(() => {
     const observer = new IntersectionObserver(

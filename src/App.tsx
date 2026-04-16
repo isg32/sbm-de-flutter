@@ -29,6 +29,8 @@ import AdminParking from "./pages/admin/AdminParking";
 import AdminFinance from "./pages/admin/AdminFinance";
 import PaymentGateway from "./pages/PaymentGateway";
 import NotFound from "./pages/NotFound";
+import Privacy from "./pages/Privacy";
+import Terms from "./pages/Terms";
 
 const queryClient = new QueryClient();
 
@@ -43,6 +45,8 @@ const App = () => (
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/auth" element={<Auth />} />
+              <Route path="/privacy" element={<Privacy />} />
+              <Route path="/terms" element={<Terms />} />
               <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
               <Route path="/bills" element={<ProtectedRoute><Bills /></ProtectedRoute>} />
               <Route path="/complaints" element={<ProtectedRoute><Complaints /></ProtectedRoute>} />
