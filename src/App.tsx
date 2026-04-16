@@ -27,6 +27,7 @@ import AdminComplaints from "./pages/admin/AdminComplaints";
 import AdminBookings from "./pages/admin/AdminBookings";
 import AdminParking from "./pages/admin/AdminParking";
 import AdminFinance from "./pages/admin/AdminFinance";
+import AdminContactMessages from "./pages/admin/AdminContactMessages";
 import PaymentGateway from "./pages/PaymentGateway";
 import NotFound from "./pages/NotFound";
 import Privacy from "./pages/Privacy";
