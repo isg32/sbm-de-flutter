@@ -67,6 +67,7 @@ const App = () => (
               <Route path="/admin/bookings" element={<ProtectedRoute requireAdmin><AdminBookings /></ProtectedRoute>} />
               <Route path="/admin/parking" element={<ProtectedRoute requireAdmin><AdminParking /></ProtectedRoute>} />
               <Route path="/admin/finance" element={<ProtectedRoute requireAdmin><AdminFinance /></ProtectedRoute>} />
+              <Route path="/admin/messages" element={<ProtectedRoute requireAdmin><AdminContactMessages /></ProtectedRoute>} />
               <Route path="/pay" element={<ProtectedRoute><PaymentGateway /></ProtectedRoute>} />
               <Route path="*" element={<NotFound />} />
             </Routes>
