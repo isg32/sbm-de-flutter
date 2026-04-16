@@ -1,8 +1,10 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Building2, ArrowRight, Shield, Receipt, Calendar, MessageSquareWarning, Users, ChevronDown, Star, Phone, Mail, MapPin } from "lucide-react";
+import { Building2, ArrowRight, Shield, Receipt, Calendar, MessageSquareWarning, Users, ChevronDown, Star, Phone, Mail, MapPin, Home, Loader2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useCountUp } from "@/hooks/useCountUp";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
 
 const features = [
   { icon: Receipt, title: "Bill Management", desc: "Pay maintenance bills seamlessly with full transaction history" },
