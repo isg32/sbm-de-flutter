@@ -1,4 +1,4 @@
-package com.gigganey.sbm_phi.sbm_phi_flutter
+package com.isg32.sbmde
 
 import io.flutter.embedding.android.FlutterActivity
 
